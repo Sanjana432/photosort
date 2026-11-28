@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f5f2e8">
+<title>PhotoSort — Duplicate photo review</title>
+<link rel="stylesheet" href="/style.css">
+<script type="module" src="/app.mjs"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to scanner</a>
+<header class="mast">
+  <div class="wrap mast-inner">
+    <a class="brand" href="/" aria-label="PhotoSort home"><span class="brand-mark" aria-hidden="true"></span>PhotoSort</a>
+    <span class="privacy"><span aria-hidden="true"></span>Runs on this device</span>
+  </div>
+</header>
+<main id="main" class="wrap">
+  <section class="intro" aria-labelledby="title">
+    <h1 id="title">Find the copies<br>in your camera roll.</h1>
+    <p>See which photos are identical files and which ones just look alike. Your original files stay untouched.</p>
+  </section>
+  <section id="scanner" class="scanner" aria-labelledby="scanner-title">
+    <div>
+      <h2 id="scanner-title">Add photos to compare</h2>
+      <p>Drop photos here or select them from your device.</p>
+      <p class="formats">JPEG, PNG, and WebP · up to 120 photos per scan</p>
+    </div>
+    <input id="files" type="file" accept=".jpg,.jpeg,.png,.webp" multiple hidden>
+    <div class="actions">
+      <button class="primary" id="choose" type="button">Choose photos</button>
+      <button class="secondary" id="demo" type="button">Scan sample photos</button>
+      <button class="secondary" id="cancel" type="button" hidden>Cancel scan</button>
+    </div>
+  </section>
+  <div class="scan-status">
+    <p id="status" role="status"></p>
+    <progress id="progress" aria-label="Photos checked" hidden></progress>
+  </div>
+  <section id="results" aria-labelledby="results-title" hidden>
+    <div class="results-heading">
+      <div><h2 id="results-title">Scan results</h2><p id="scope"></p></div>
+      <button class="secondary" id="clear" type="button">Clear scan</button>
+    </div>
+    <dl class="metrics">
+      <div><dt>Exact extra copies</dt><dd id="copies">0</dd></div>
+      <div><dt>Space used by exact copies</dt><dd id="space">0 B</dd></div>
+      <div><dt>Looks-alike groups</dt><dd id="similar-count">0</dd></div>
+    </dl>
+    <div class="review-controls">
+      <div class="switch" aria-label="Result filter">
+        <button id="exact-filter" type="button" aria-pressed="true">Exact copies</button>
+        <button id="similar-filter" type="button" aria-pressed="false">Looks alike</button>
+      </div>
+      <div id="distance-control" class="distance" hidden>
+        <label for="threshold">Visual match tolerance</label>
+        <input id="threshold" type="range" min="0" max="16" value="8" aria-describedby="tolerance-info">
+        <output for="threshold" id="distance-value">8 bits</output>
+        <small id="tolerance-info">Higher values show looser matches.</small>
+      </div>
+    </div>
+    <p class="guide" id="guide"></p>
+    <div id="groups"></div>
+    <details id="skipped" hidden>
+      <summary id="skipped-title">Skipped files</summary>
+      <ul id="skipped-list"></ul>
+    </details>
+  </section>
+</main>
+</body>
+</html>
