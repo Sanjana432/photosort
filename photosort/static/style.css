@@ -92,3 +92,25 @@ details li { overflow-wrap: anywhere; }
   .actions { width: 100%; }
   .actions button { flex: 1 1 auto; }
 }
+
+:root { --paper:#f4f1f9; --panel:#fefdff; --ink:#282438; --muted:#57526b; --line:#d4cde2; --deep:#37305a; --mist:#e4daf5; --gold:#f8dcb3; --rose:#952f4a; }
+body { background:radial-gradient(ellipse at right top,#e6d9f5 0%,transparent 42rem); }
+.mast { background:#fefdfff0; }
+.brand-mark::after { background:#655086; }
+.privacy span { background:#4c7167; }
+h1 { max-width:20ch; font-family:system-ui,sans-serif; font-weight:820; font-size:clamp(2.43rem,6vw,5rem); line-height:1.02; }
+.intro p { max-width:58ch; }
+.scanner { border-radius:14px; box-shadow:0 10px 26px #38285c28; }
+.scanner[data-drag=true] { outline-color:#76539f; }
+.scanner[data-scanning=true] { border-color:#d5beee; }
+.scanner .secondary:hover { background:#554776; }
+progress { accent-color:#704d9c; }
+.metrics,.group { border-radius:12px; box-shadow:0 8px 24px #5a41640f; }
+.switch { background:#e8e0f4; }
+.photo { border-radius:8px; }
+.photo img { background:#eae4f0; }
+@media(prefers-reduced-motion:no-preference) {
+  .scanner,button,.photo { transition:background-color 150ms ease,border-color 150ms ease,box-shadow 150ms ease; }
+  #results:not([hidden]) { animation:photo-ready 220ms ease-out; }
+  @keyframes photo-ready { from { opacity:0; transform:translateY(4px); } }
+}

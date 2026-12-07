@@ -32,6 +32,7 @@ function message(text, error = false) {
 
 function running(value) {
   busy = value;
+  scanner.dataset.scanning = String(value);
   choose.disabled = value;
   demo.disabled = value;
   cancel.hidden = !value;
