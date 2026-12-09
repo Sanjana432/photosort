@@ -37,3 +37,5 @@ python -m unittest discover -s tests -v
 ```
 
 Tests cover byte-level hashing, exact-space accounting, directional dHash, threshold behavior, a non-transitive bridge, and the local server's asset routes and request rules. A useful follow-on experiment is to label photo pairs and compare precision and recall by threshold across resize, JPEG re-encode, crop, and rotation.
+
+[Engineering walkthrough](ENGINEERING.md) covers a reproducible comparison, the expected evidence, and the model boundary.
